@@ -11,6 +11,9 @@ html.bf-livre>footer.foot,
 html.bf-sims header,html.bf-sims #table,html.bf-sims nav,html.bf-sims #prog,
 html.bf-sims>footer.foot{display:none!important}
 html.bf-gate,html.bf-livre,html.bf-sims{background:var(--ink)}
+html.bf-gate,html.bf-sims{height:100%;height:100dvh;overflow:hidden!important}
+html.bf-gate body,html.bf-sims body{height:100%;height:100dvh;overflow:hidden!important;overscroll-behavior:none}
+
 #bf-home,#bf-sims{display:none;position:fixed;inset:0;z-index:40;overflow:auto;background:var(--ink);color:var(--cream);font-family:var(--ui);direction:ltr;text-align:left}
 #bf-livre{display:none;position:relative;z-index:40;background:var(--ink);color:var(--cream);font-family:var(--ui);direction:ltr;text-align:left}
 html.bf-gate #bf-home,html.bf-sims #bf-sims{display:block}

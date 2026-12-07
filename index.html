@@ -3,6 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add("bf-gate");</script>
+<style id="bf-gate-critical">
+/* Hide the legacy book immediately, before redesign.css arrives (slow phones / SW). */
+html.bf-gate,html.bf-sims{background:#0c1c34;height:100%;height:100dvh;overflow:hidden!important}
+html.bf-gate body,html.bf-sims body{height:100%;height:100dvh;overflow:hidden!important;overscroll-behavior:none}
+html.bf-gate header,html.bf-gate #table,html.bf-gate nav,html.bf-gate #prog,html.bf-gate>footer.foot,
+html.bf-livre header,html.bf-livre #table,html.bf-livre nav,html.bf-livre #prog,html.bf-livre>footer.foot,
+html.bf-sims header,html.bf-sims #table,html.bf-sims nav,html.bf-sims #prog,html.bf-sims>footer.foot{display:none!important}
+#bf-livre,#bf-sims{display:none}
+html.bf-gate #bf-home{display:block;position:fixed;inset:0;overflow:auto;z-index:40;-webkit-overflow-scrolling:touch}
+html.bf-livre #bf-livre{display:block}
+html.bf-sims #bf-sims{display:block;position:fixed;inset:0;overflow:auto;z-index:40;-webkit-overflow-scrolling:touch}
+</style>
 <meta name="theme-color" content="#13284a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -16,8 +29,7 @@
 <link rel="stylesheet" href="assets/css/menu.css?v=7">
 <link rel="stylesheet" href="assets/css/lesson-scroll.css?v=3">
 <link rel="stylesheet" href="assets/css/bookreader.css?v=3">
-<link rel="stylesheet" href="assets/css/redesign.css?v=12">
-<script>document.documentElement.classList.add("bf-gate");</script>
+<link rel="stylesheet" href="assets/css/redesign.css?v=13">
 </head>
 <body>
 <div id="prog"><div id="bar"></div></div>
@@ -208,13 +220,13 @@
 <script src="assets/js/app.js?v=7"></script>
 <script src="assets/js/arcade.js?v=7"></script>
 <script src="assets/js/bookview.js?v=8"></script>
-<script src="assets/js/board.js?v=7"></script>
+<script src="assets/js/board.js?v=8"></script>
 <script src="assets/js/menu.js?v=7"></script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
 <script src="assets/js/lesson-scroll.js?v=1"></script>
-<script src="assets/js/redesign.js?v=10"></script>
+<script src="assets/js/redesign.js?v=11"></script>
 <script src="assets/js/bf-audiofix.js?v=4"></script>
 <script src="assets/js/bookhot.js?v=1"></script>
 <script src="assets/js/bf-hotspots.js?v=1"></script>
@@ -222,6 +234,6 @@
 <script src="assets/js/bf-dlg.js?v=1"></script>
 <script src="assets/js/bf-i18n.js?v=2"></script>
 <script src="assets/vendor/page-flip/page-flip.browser.js"></script>
-<script src="assets/js/bookreader.js?v=5"></script>
+<script src="assets/js/bookreader.js?v=6"></script>
 </body>
 </html>

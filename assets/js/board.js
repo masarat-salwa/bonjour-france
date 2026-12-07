@@ -181,6 +181,9 @@
     var t=e.changedTouches[0];
     var dx=t.clientX-tx, dy=t.clientY-ty; tx=null; ty=null;
     if(Math.abs(dx)<110 || Math.abs(dx)<Math.abs(dy)*1.4) return;
+    var root=document.documentElement;
+    if(root.classList.contains('bf-gate')||root.classList.contains('bf-livre')||root.classList.contains('bf-sims')||root.classList.contains('bf-reading')) return;
+    if(e.target && e.target.closest && e.target.closest('#bf-home,#bf-livre,#bf-sims,#bf-reader,#imSim')) return;
     if(window.P && P[cur] && (P[cur].k==='bookview'||P[cur].k==='arcade')) return;
     if(e.target && e.target.closest && e.target.closest('.chip,.cards,.build,.sv,.svimg,.match,.mem,.stage,input,select,textarea,#aboard,#vdlg,.bview,.bookfull,.agrid,.gbody,#gbox,.arcgo')) return;
     if(dx>0){ if(window.next) next(); } else { if(window.prev) prev(); }

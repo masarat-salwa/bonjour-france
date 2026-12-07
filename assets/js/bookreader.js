@@ -132,6 +132,7 @@
   function close(){if(!R)return;R.classList.remove('on');document.documentElement.classList.remove('bf-reading');killPF();
     if(fromPage){fromPage=false;if(typeof P!=='undefined'&&P[cur]&&P[cur].k==='bookview'&&typeof go0==='function')go0();}}
   function go0(){if(typeof window.go==='function')window.go(lastCur&&P[lastCur]&&P[lastCur].k!=='bookview'?lastCur:0);}
+  window.bfReaderOpen=function(){fromPage=false;show();};
   window.bfBook=function(){fromPage=false;show();};
   window.bfReaderClose=close;
   window.bfReader={go:go,step:step,act:act,pf:function(){return pf;}};

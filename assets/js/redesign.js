@@ -21,6 +21,10 @@
   ];
 
   function $(id){return document.getElementById(id)}
+  function inShell(){
+    const r=document.documentElement;
+    return r.classList.contains('bf-gate')||r.classList.contains('bf-livre')||r.classList.contains('bf-sims');
+  }
   function mode(m){
     const r=document.documentElement;
     r.classList.remove('bf-gate','bf-livre','bf-sims','bf-app');
@@ -28,22 +32,60 @@
     if(m==='bf-livre') startJourney();
     if(m!=='bf-livre') stopJourney();
     window.scrollTo(0,0);
+    const home=$('bf-home'), sims=$('bf-sims');
+    if(home) home.scrollTop=0;
+    if(sims) sims.scrollTop=0;
   }
-  window.bfHome=function(){ mode('bf-gate'); };
-  window.bfLivre=function(){ mode('bf-livre'); };
-  window.bfSims=function(){ mode('bf-sims'); };
+  let hashQuiet=false;
+  function routeHash(m){
+    if(m==='bf-livre') return '#livre';
+    if(m==='bf-sims') return '#sims';
+    return '';
+  }
+  function setRoute(m, fromHist){
+    mode(m);
+    if(fromHist || hashQuiet) return;
+    const h=routeHash(m);
+    const url=location.pathname+location.search+h;
+    const now=location.pathname+location.search+location.hash;
+    if(url===now || (!h && !location.hash)) return;
+    try{ history.pushState({bf:m}, '', url); }catch(e){}
+  }
+  function applyRoute(h){
+    h=String(h==null?location.hash:h).replace(/^#/,'').toLowerCase();
+    hashQuiet=true;
+    try{
+      if(h==='livre'||h==='voyage') mode('bf-livre');
+      else if(h==='sims'||h==='simulations') mode('bf-sims');
+      else if(h==='manuel'||h==='book'){ mode('bf-gate'); setTimeout(function(){ if(typeof window.bfBook==='function') window.bfBook(); },0); }
+      else if(h==='flex'){ mode('bf-gate'); setTimeout(function(){ if(typeof window.bfFlex==='function') window.bfFlex(); },0); }
+      else if(/^(lecon|leçon|lesson)-?(\d+)$/i.test(h)){ const n=+RegExp.$2; if(n) window.bfLesson(n); else mode('bf-gate'); }
+      else mode('bf-gate');
+    } finally { hashQuiet=false; }
+  }
+  window.bfHome=function(fromHist){ setRoute('bf-gate', fromHist===true); };
+  window.bfLivre=function(fromHist){ setRoute('bf-livre', fromHist===true); };
+  window.bfSims=function(fromHist){ setRoute('bf-sims', fromHist===true); };
   window.bfLesson=function(n){
+    window._bfAllowApp=true;
     mode('bf-app');
     if(typeof goLesson==='function') goLesson(n);
     else if(typeof go==='function' && window.LS) go(LS[n]);
+    window._bfAllowApp=false;
   };
   window.bfBook=function(){
-    mode('bf-app');
-    if(typeof goK==='function') goK('bookview');
+    if(typeof window.bfReaderOpen==='function'){ window.bfReaderOpen(); return; }
+    let n=0, t=setInterval(function(){
+      n++;
+      if(typeof window.bfReaderOpen==='function'){ clearInterval(t); window.bfReaderOpen(); }
+      else if(n>40){ clearInterval(t); }
+    }, 50);
   };
   window.bfAbout=function(){
+    window._bfAllowApp=true;
     mode('bf-app');
     if(typeof goK==='function') goK('credits');
+    window._bfAllowApp=false;
   };
   window.bfFlex=function(){
     if(typeof flexOpen==='function') flexOpen();
@@ -61,19 +103,22 @@
     document.querySelectorAll('[data-bf-ar]').forEach(b=>b.classList.toggle('act', on));
   }
 
-  /* Wrap existing go(0) so Sommaire/home returns to the new home */
-  function wrapNav(){
-    if(window._bfWrapped) return;
-    if(typeof window.go==='function'){
-      const _go=window.go;
-      window.go=function(i,dir){
-        if(i===0 || i==='0'){ bfHome(); return; }
-        mode('bf-app');
-        return _go.apply(this, arguments);
-      };
-      window._bfWrapped=true;
-    }
+  /* Wrap go() so the shell never falls through to the legacy book UI.
+     go(0) returns to the new home. next/prev/swipes while the shell is up are ignored. */
+  function wrapGo(){
+    if(typeof window.go!=='function') return;
+    if(window.go._bfShell) return;
+    const _go=window.go;
+    const wrapped=function(i,dir){
+      if(i===0 || i==='0'){ bfHome(); return; }
+      if(inShell() && !window._bfAllowApp) return;
+      mode('bf-app');
+      return _go.apply(this, arguments);
+    };
+    wrapped._bfShell=true;
+    window.go=wrapped;
   }
+  function wrapNav(){ wrapGo(); }
 
   /* ---- journey: ScrollTrigger scrub; Lenis on desktop only; tap-to-play if reduced-motion ---- */
   let journeyReady=false, lenis=null, st=null, reduce=false, tickId=0, tickerFn=null, filmBlob=null;
@@ -283,10 +328,27 @@
       else img.loading='lazy';
     });
     /* hide original first-page flash once scripts are ready */
-    if(!document.documentElement.classList.contains('bf-app') &&
-       !document.documentElement.classList.contains('bf-livre') &&
-       !document.documentElement.classList.contains('bf-sims')){
-      bfHome();
+    if(!window._bfRouteBound){
+      window._bfRouteBound=1;
+      window.addEventListener('popstate', function(){ applyRoute(location.hash); });
+      window.addEventListener('pageshow', function(){
+        wrapGo();
+        if(location.hash) applyRoute(location.hash);
+        else if(!inShell() && !document.documentElement.classList.contains('bf-app')) bfHome(true);
+      });
+      document.addEventListener('touchstart', wrapGo, true);
+      document.addEventListener('keydown', function(e){
+        if(!inShell() || document.documentElement.classList.contains('bf-reading')) return;
+        if(e.key==='ArrowLeft'||e.key==='ArrowRight'||e.key==='PageDown'||e.key==='PageUp'||e.key===' '){
+          e.preventDefault(); e.stopImmediatePropagation();
+        }
+      }, true);
+    }
+    if(location.hash) applyRoute(location.hash);
+    else if(!document.documentElement.classList.contains('bf-app') &&
+            !document.documentElement.classList.contains('bf-livre') &&
+            !document.documentElement.classList.contains('bf-sims')){
+      mode('bf-gate');
     }
   }
 
