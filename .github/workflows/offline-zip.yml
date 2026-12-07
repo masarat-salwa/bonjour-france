@@ -1,0 +1,50 @@
+name: Offline zip
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: offline-zip
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build offline zip
+        env:
+          ZIP_NAME: salwa-${{ github.event.repository.name }}-offline.zip
+        run: |
+          python3 << 'PY'
+          import os, zipfile
+          name = os.environ["ZIP_NAME"]
+          with zipfile.ZipFile(name, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+              for root, dirs, files in os.walk("."):
+                  dirs[:] = [d for d in dirs if d not in (".git", ".github")]
+                  if root.startswith("./.git") or root.startswith("./.github") or "/.git/" in (root + "/") or "/.github/" in (root + "/"):
+                      continue
+                  for f in files:
+                      if f == name:
+                          continue
+                      p = os.path.join(root, f)
+                      zf.write(p, os.path.relpath(p, "."))
+          print("wrote", name, os.path.getsize(name))
+          PY
+      - name: Publish to offline-latest release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ZIP_NAME: salwa-${{ github.event.repository.name }}-offline.zip
+        run: |
+          if gh release view offline-latest >/dev/null 2>&1; then
+            gh release upload offline-latest "$ZIP_NAME" --clobber
+          else
+            gh release create offline-latest "$ZIP_NAME" \
+              --title "Offline classroom zip" \
+              --notes "Fixed public download for the latest offline classroom package. The file is replaced automatically on every update to main."
+          fi
