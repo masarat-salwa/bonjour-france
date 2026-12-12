@@ -1,5 +1,5 @@
 /* Relative-path PWA cache for Bonjour La France — school boards */
-var CACHE='blf-board-v16';
+var CACHE='blf-board-v17';
 var PRECACHE=[
   './',
   './index.html',
