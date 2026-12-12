@@ -36,7 +36,7 @@
     g.push({h:'الدروس',a:ls,lessons:true});
     var act=[];
     if(typeof window.flexOpen==='function') act.push({ic:'📚',t:'حصص Flex',flex:true});
-    [['arcade','🃏','صالة الألعاب','Salle de jeux'],['bookview','🔍','متصفح الكتاب','Le livre officiel'],['challenge','🧠','التحدّي الشامل','Challenge Total'],['exam','📝','امتحان تجريبي','Examen blanc']].forEach(function(x){
+    [['arcade','🃏','صالة الألعاب','Salle de jeux'],['bookview','🔍','متصفح الكتاب','Le livre officiel'],['challenge','🧠','التحدّي الشامل','Challenge Total'],['exam','📝','نموذج امتحان','Examen blanc']].forEach(function(x){
       if(idxK(x[0])>=0) act.push({k:x[0],ic:x[1],t:x[2],fr:x[3]});
     });
     g.push({h:'الأنشطة',a:act});
