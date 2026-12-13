@@ -311,7 +311,7 @@ L.forEach(l=>{
   P.push({h:hd('🔑 5 mots-clés, pas de phrases ! · الملصق المساعد')+`<div class="ret">${l.keys.map(k=>`<div class="rc">${F(k,'')}</div>`).join('')}</div><h3>🧩 Je construis la phrase</h3>${l.build.map((s,i)=>builder(s,'12_'+i)).join('')}`});}
 });
 P.push({k:'credits',h:`<div class="credits"><img class="logo sm" src="${LOGO}" alt=""><h2 id="about-book">عن الكتاب · <span lang="fr">À propos</span></h2>
-<dl><dt>العنوان</dt><dd><span lang="fr" dir="ltr">Bonjour La France — Programme de français FRE101</span> · اللغة الفرنسية - مادة الاختياري الحر - مقرر رقم <bdi dir="ltr">FRE101</bdi></dd>
+<dl><dt>العنوان</dt><dd><span lang="fr" dir="ltr">Bonjour La France — Programme de français EL101</span> · اللغة الفرنسية - مادة الاختياري الحر - مقرر رقم <bdi dir="ltr">EL101</bdi></dd>
 <dt lang="fr" dir="ltr">Élaboré par</dt><dd lang="fr" dir="ltr">Anwar Issa Al-Radhwan (Superviseur)<br>Mohammad Abdullah AlOtaibi<br>Abdulkarim Hussain AlMoumen<br>Latifa Faisal Fathallah<br>Hafsa Saleh AlZaidani</dd>
 <dt lang="fr" dir="ltr">Révisé par</dt><dd lang="fr" dir="ltr">Bachaèr Moussa Bughdadi (Superviseur)<br>Mohammad Abdullah AlOtaibi</dd>
 <dt>الجهة</dt><dd>وزارة التربية · <span lang="fr" dir="ltr">Département des programmes</span></dd>
