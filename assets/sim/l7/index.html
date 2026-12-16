@@ -48,7 +48,7 @@ body.hints .ar{display:block}
 .vg button b{display:block;font-size:26px}
 #end{position:absolute;inset:0;background:#fff8f0ee;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:6;padding:20px}
 #end h3{font-size:40px;margin:6px;color:#7a2949}#end .big{font-size:52px;color:#c98a00}
-</style><link rel="stylesheet" href="../sim-skin.css?v=3"></head><body>
+</style><link rel="stylesheet" href="../sim-skin.css?v=4"></head><body>
 <div id="sim">
 <div class="top"><h2 id="title"></h2><span class="stars" id="score">★ 0</span>
 <button class="btn alt" id="hintBtn">عربي ؟</button><button class="btn alt" id="restartTop">Rejouer</button></div>
@@ -131,9 +131,10 @@ function playModel(){let k=0;const r=run;const stp=()=>{if(r!==run||k>=DLG.lengt
 $('model').onclick=playModel;$('replay').onclick=start;$('restartTop').onclick=start;
 $('hintBtn').onclick=()=>{hints=!hints;document.body.classList.toggle('hints',hints)};
 start();
-</script><script src="../sim-skin.js?v=4"></script>
+</script><script src="../sim-skin.js?v=5"></script>
 <!-- salwa-disclaimer --><footer class="salwa-disclaimer" dir="rtl" lang="ar" style="margin:0 auto;max-width:820px;padding:18px 16px 84px;text-align:center;font-size:13px;line-height:1.9;opacity:.88">تنويه: هذا الموقع مكتبة تفاعلية مساندة للتعلم، ولا يحل محل الكتب الدراسية الأساسية ولا مكتبة الوزارة الرسمية. المرجع المعتمد للمحتوى والمنهج هو الكتاب المدرسي ومنصات الوزارة الرسمية.</footer>
 <!-- salwa-portal-back -->
 <style>.salwa-portal-back{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:10px 18px;border-radius:999px;background:#9d1c57;color:#fff!important;font-family:inherit;font-size:15px;font-weight:700;line-height:1.2;text-decoration:none!important;border:2px solid rgba(255,255,255,.9);box-shadow:0 8px 24px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}.salwa-portal-back:hover,.salwa-portal-back:focus-visible{background:#7c1445;outline:3px solid #f3b8d2;outline-offset:2px}@media print{.salwa-portal-back{display:none!important}}</style>
 <a class="salwa-portal-back" href="https://masarat-salwa.github.io/" aria-label="العودة إلى بوابة ثانوية سلوى"><span aria-hidden="true">⌂</span> بوابة ثانوية سلوى</a>
+<script src="../../../privacy.js?v=20261216pv" defer></script>
 </body></html>
