@@ -3,7 +3,7 @@
 (function(){
   var m=location.pathname.match(/\/l(\d+)\/index\.html$/)||location.href.match(/sim\/l(\d+)\//);var N=m?+m[1]:1;
   var SEG={1:[0,3],2:[3,9.6],3:[11.1,17],4:[20.6,26.8],5:[27,34.8],6:[35,42.8],7:[43,50.8],8:[51,58.8],9:[59,66.8],10:[67,74.8],11:[75,82.8],12:[83,90.8]};
-  var T={1:"Bienvenue",2:"Salut",3:"À l'aéroport",4:"Dans un taxi",5:"À l'hôtel",6:"Dans un café",7:"Au restaurant",8:"C'est où ?",9:"Se déplacer",10:"Visiter Paris",11:"Activités de révision",12:"Projet"};
+  var T={1:"Bienvenue",2:"Salut",3:"À l'aéroport",4:"Dans un taxi",5:"À l'hôtel",6:"Dans un café",7:"Au restaurant",8:"C'est où ?",9:"Se déplacer",10:"Visiter Paris",11:"Activités",12:"Projet"};
   document.body.classList.add('skin');
   // audio + translation bridge that also works from file:// (postMessage instead of parent.*)
   function post(o){try{parent.postMessage(o,'*');}catch(e){}}

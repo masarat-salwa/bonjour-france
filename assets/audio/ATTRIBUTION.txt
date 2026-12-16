@@ -10,4 +10,4 @@ Changes: newly synthesized French lesson text; length_scale 1.1; mono 22,050 Hz 
 The public piper-voices repository README declares license: mit. The individual voice model card identifies its dataset as CC BY 4.0 and states the voice was fine-tuned from the U.S. English lessac medium voice. Both the exact repository README and model card are retained. Repository README: https://huggingface.co/rhasspy/piper-voices/raw/main/README.md
 Piper engine: https://github.com/OHF-Voice/piper1-gpl (GPL-3.0). The engine and model are NOT included in the downloadable lesson ZIP; generated recordings and attribution are included.
 Original website lessons, illustrations and other original assets retain their existing ownership and rights. This attribution does not claim those assets are CC BY.
-One synthesized French voice is used for all characters. No voice cloning is performed.
+Two synthesized French voices are used: the female siwis voice for narration and female characters (folder pack/), and a separate male synthesized voice for male characters' lines (folder m/). No voice cloning is performed.

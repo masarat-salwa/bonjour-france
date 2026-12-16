@@ -8,7 +8,7 @@
     "12 leçons · à défiler":"12 درسًا · بالتمرير","Le livre":"الكتاب","Le voyage d'Ahmad et Noura, de la terrasse à l'aéroport et au taxi.":"رحلة أحمد ونورة من الشرفة إلى المطار ثم التاكسي.",
     "Le voyage d'Ahmad et Noura, de la terrasse au projet final : 12 leçons.":"رحلة أحمد ونورة من الشرفة حتى المشروع النهائي: 12 درسًا.",
     "Une par leçon":"واحدة لكل درس","Simulations":"المحاكاة","Rejouer le dialogue de chaque leçon, en scène.":"إعادة تمثيل حوار كل درس داخل المشهد.",
-    "Pages 16 à 39":"الصفحات 16 إلى 39","Le manuel officiel":"الكتاب الرسمي","Feuilletez le livre du cours (pas un nouveau lien).":"تصفّح كتاب المقرر (ليس رابطًا جديدًا).",
+    "Pages 15 à 38 · références p. 39":"الصفحات 15 إلى 38 · المراجع ص 39","Le manuel officiel":"الكتاب الرسمي","Feuilletez le livre du cours (pas un nouveau lien).":"تصفّح كتاب المقرر (ليس رابطًا جديدًا).",
     "À propos du livre et du site":"عن الكتاب والموقع","Fonctionne sur le tableau interactif, avec ou sans Internet.":"يعمل على السبورة التفاعلية مع الإنترنت أو بدونه.",
     "Le livre · voyage à défiler":"الكتاب · رحلة بالتمرير","Faites défiler ↓":"مرّروا للأسفل ↓","Accueil":"الرئيسية","Entrer dans la leçon →":"الدخول إلى الدرس ←",
     "Ahmad et Noura arrivent à Paris.":"أحمد ونورة يصلان إلى باريس.","En route":"في الطريق","Une promenade dans Paris…":"نزهة في باريس…",

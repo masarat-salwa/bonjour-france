@@ -4,7 +4,7 @@
   const LESSONS=[
     {n:1,t:"Bienvenue"},{n:2,t:"Salut"},{n:3,t:"À l'aéroport"},{n:4,t:"Dans un taxi"},
     {n:5,t:"À l'hôtel"},{n:6,t:"Dans un café"},{n:7,t:"Au restaurant"},{n:8,t:"C'est où ?"},
-    {n:9,t:"Se déplacer"},{n:10,t:"Visiter Paris"},{n:11,t:"Activités de révision"},{n:12,t:"Projet"}
+    {n:9,t:"Se déplacer"},{n:10,t:"Visiter Paris"},{n:11,t:"Activités"},{n:12,t:"Projet"}
   ];
   const STATIONS=[
     {from:0.2,to:3.6,n:1,t:"Bienvenue"},
