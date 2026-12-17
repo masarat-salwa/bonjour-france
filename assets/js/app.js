@@ -111,7 +111,7 @@ const L=[
   ["Projet 2 : Dans un taxi","👭 En binôme → Client / Chauffeur",[["Bonjour Monsieur, vous êtes libre ?","اسأل: هل التاكسي متاح؟"],["Je voudrais aller à…","قل إلى أين تذهب."],["C'est loin d'ici ?","اسأل عن مدة الرحلة."],["Combien ça coûte ?","اسأل عن السعر."],["Merci beaucoup.","اشكر السائق."]]],
   ["Projet 3 : À l'hôtel","👭 En binôme → Client / Réceptionniste",[["Bonjour, je voudrais une chambre.","اطلب غرفة."],["Pour deux nuits.","قل عدد الليالي."],["Une chambre simple / double.","اختر نوع الغرفة."],["Est-ce que le petit déjeuner est inclus ?","اسأل عن الفطور."],["À quelle heure est le check-out ?","اسأل عن وقت المغادرة."]]],
   ["Projet 4 : Au restaurant / Au café","👭 En binôme → Client / Serveur",[["Je voudrais un jus d'orange.","اطلب مشروبًا."],["Je prends une salade.","اطلب طبقًا."],["Je voudrais une tarte.","اطلب حلوى."],["L'addition, s'il vous plaît.","اطلب الحساب."],["Je paie par carte / en espèces.","قل كيف تدفع."]]]],
- keys:["Noura · koweïtienne · 17 ans · étudiante · arabe","libre ? · rue de Rivoli · 20 minutes · 40 euros · merci","réservation · chambre double · 2 nuits · petit déjeuner · midi","jus d'orange · salade · tarte · addition · par carte"],
+ keys:["Noura · koweïtienne · étudiante · arabe","libre ? · rue de Rivoli · 20 minutes · 40 euros · merci","réservation · chambre double · 2 nuits · petit déjeuner · midi","jus d'orange · salade · tarte · addition · par carte"],
  build:["Je voudrais une chambre.","Combien ça coûte ?","Je paie par carte."]}
 ];
 
