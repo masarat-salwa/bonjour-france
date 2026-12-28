@@ -90,3 +90,35 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initClear); else initClear();
 })();
+
+/* salwa-offline v1: register the service worker from every page (privacy.js
+   is included site-wide), then warm the runtime cache with the media this
+   page actually loaded so a first visit already works offline afterwards. */
+(function(){
+  try{
+    if(!('serviceWorker' in navigator)||location.protocol.indexOf('http')!==0)return;
+    var S=document.currentScript;
+    var ROOT=S?S.src.replace(/privacy\.js.*$/,''):'./';
+    var SWREF=null;
+    function warm(){
+      var sw=SWREF||navigator.serviceWorker.controller;
+      if(!sw)return;
+      var urls=[],seen={};
+      function add(u){if(u&&u.indexOf(location.origin)===0&&!seen[u]){seen[u]=1;urls.push(u);}}
+      try{performance.getEntriesByType('resource').forEach(function(en){add(en.name);});}catch(e){}
+      try{document.querySelectorAll('img[src]').forEach(function(im){add(im.src);});}catch(e){}
+      try{sw.postMessage({type:'salwa-warm',urls:urls.slice(0,300)});}catch(e){}
+    }
+    navigator.serviceWorker.register(ROOT+'sw.js',{scope:ROOT}).then(function(reg){
+      if(reg&&reg.update)reg.update().catch(function(){});
+      return navigator.serviceWorker.ready;
+    }).then(function(reg){
+      SWREF=(reg&&reg.active)||navigator.serviceWorker.controller;
+      warm();
+      if(document.readyState!=='complete')window.addEventListener('load',warm);
+      navigator.serviceWorker.addEventListener('controllerchange',function(){
+        SWREF=navigator.serviceWorker.controller||SWREF;warm();
+      });
+    }).catch(function(){});
+  }catch(e){}
+})();
